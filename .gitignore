@@ -1,0 +1,19 @@
+# Logs and generated outputs
+logs/*.txt
+logs/*.log
+logs/*.csv
+output/
+CertificateInfo_*.txt
+certificate_info_*.json
+domain_certificates_log.txt
+down-sites.txt
+
+# Large/local domain lists
+data/majestic_million.csv
+
+# Sensitive certificate/key material & env files
+*.pem
+*.key
+*.pfx
+*.p12
+.env

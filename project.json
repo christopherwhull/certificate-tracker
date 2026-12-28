@@ -1,0 +1,157 @@
+{
+  "_rules": {
+    "description": "Rules for maintaining certificate-tracker",
+    "version": "Increment minor version (1.x.0) for new sections/scripts, patch (1.0.x) for edits within existing sections",
+    "log_all_changes": "Every change to this file or meaningful project work must be logged with date (YYYY-MM-DD), time (HH:MM:SS, 24-hour local time), action (3-6 words), and detail (one specific sentence) in both logger.json and C:\\Users\\chris\\Projects\\logger.json",
+    "security": "Never commit private keys, PFX/P12 files, internal host inventories, credentials, or raw scan logs to a public repository"
+  },
+  "name": "certificate-tracker",
+  "version": "1.0.0",
+  "description": "PowerShell SSL/TLS certificate inspection, batch reporting, domain connectivity checking, and website availability scripts gathered from C:\\Users\\chris\\ into a single organized project.",
+  "owner": {
+    "name": "Christopher Hull",
+    "github": "https://github.com/christopherwhull"
+  },
+  "status": "active",
+  "github_url": "https://github.com/christopherwhull/certificate-tracker",
+  "visibility": "private",
+  "created": "2026-12-28",
+  "scripts": [
+    {
+      "file": "scripts/Get-CertificateInfo.ps1",
+      "purpose": "Connects to a single domain (base + www) over HTTPS and prints/logs full SSL/TLS certificate details (subject, issuer, validity dates, serial, thumbprint, signature algorithm).",
+      "runtime": "PowerShell 5.1+ / 7+",
+      "key_params": [
+        "-Domain (default: christopherwhull.com)",
+        "-Port (default: 443)",
+        "-LogFilePath",
+        "-HideSNI"
+      ],
+      "outputs": "Console output and CertificateInfo_YYYY-MM-DD.txt"
+    },
+    {
+      "file": "scripts/Get-CertificateReport.ps1",
+      "purpose": "Memory-efficient batch TLS certificate analyzer using PowerShell runspaces; compares base domain vs www certificates and writes analysis reports.",
+      "runtime": "PowerShell 5.1+ / 7+ (runspaces)",
+      "key_params": [
+        "-CsvPath (default: .\\majestic_million.csv)",
+        "-DomainColumn (default: Domain)",
+        "-MaxConcurrentOperations (default: 8)",
+        "-OutputPath",
+        "-MaxDomains (default: 50)",
+        "-ForceIPv4",
+        "-HideSNI",
+        "-Timeout (ms, default: 5000)"
+      ],
+      "outputs": "Timestamped JSON report"
+    },
+    {
+      "file": "scripts/Test-DomainCertificates.ps1",
+      "purpose": "Tests ping connectivity, HTTPS reachability, and SSL/TLS certificates in parallel across domains from a CSV file with thread-safe logging.",
+      "runtime": "PowerShell 5.1+ / 7+",
+      "key_params": [
+        "-CsvPath (default: .\\majestic_million.csv)",
+        "-MaxDomains (default: 100)",
+        "-LogPath (default: .\\domain_certificates_log.txt)",
+        "-Timeout (s, default: 5)",
+        "-ThrottleLimit (1-50, default: 8)"
+      ],
+      "outputs": "domain_certificates_log.txt (or -LogPath)"
+    },
+    {
+      "file": "scripts/Process-Top500Certificates.ps1",
+      "purpose": "Legacy parallel batch runner calling Get-CertificateInfo.ps1 for top domains from a CSV with periodic interim saves.",
+      "runtime": "PowerShell 5.1+ / 7+ (background jobs)",
+      "key_params": [
+        "-DomainCount (default: 5000)",
+        "-InputCsvFile (default: majestic_million.csv)",
+        "-OutputDirectory",
+        "-SaveInterval (default: 50)",
+        "-MaxConcurrentJobs (default: 8)",
+        "-HideSNI"
+      ],
+      "outputs": "Timestamped JSON report"
+    },
+    {
+      "file": "scripts/Process-DomainCertificates.ps1",
+      "purpose": "PowerShell 7+ parallel job runner (up to 32 concurrent jobs) that processes the top 500 domains from majestic_million.csv through Get-CertificateInfo.ps1.",
+      "runtime": "PowerShell 7.0+ (enforced)",
+      "key_params": [],
+      "outputs": "certificate_info_YYYYMMDD_HHMMSS.json"
+    },
+    {
+      "file": "scripts/Process-DnsToCertificateInfo.ps1",
+      "purpose": "Reads a DNS results JSON file, extracts the Website property from each record, and runs Get-CertificateInfo.ps1 against each domain.",
+      "runtime": "PowerShell 5.1+ / 7+",
+      "key_params": [
+        "-JsonFile (default: .\\https_server_info_2025-03-01_16-21-16.json)"
+      ],
+      "outputs": "Delegates logging to Get-CertificateInfo.ps1"
+    },
+    {
+      "file": "scripts/Check_Websites.ps1",
+      "purpose": "Quick parallel HTTPS availability checker that logs unreachable or erroring URLs (HTTP errors, timeouts) to a text file.",
+      "runtime": "PowerShell 5.1+ / 7+",
+      "key_params": [],
+      "outputs": "C:\\users\\chris\\down-sites.txt (hard-coded path)"
+    }
+  ],
+  "archive": [
+    {
+      "file": "archive/Test-DomainCertificates_backup.ps1",
+      "date": "2025-03-19",
+      "bytes": 15226,
+      "notes": "Early backup snapshot of Test-DomainCertificates.ps1."
+    },
+    {
+      "file": "archive/Test-DomainCertificates-working.ps1",
+      "date": "2025-03-20",
+      "bytes": 31840,
+      "notes": "Working iteration; identical SHA-256 hash to Test-DomainCertificates_20250320_082620.ps1."
+    },
+    {
+      "file": "archive/Test-DomainCertificates_20250320_082620.ps1",
+      "date": "2025-03-20",
+      "bytes": 31840,
+      "notes": "Timestamped copy; identical SHA-256 hash to Test-DomainCertificates-working.ps1."
+    },
+    {
+      "file": "archive/Test-DomainCertificates-working2.ps1",
+      "date": "2025-03-20",
+      "bytes": 42152,
+      "notes": "Expanded intermediate iteration kept for reference."
+    }
+  ],
+  "historical_logs": [
+    "logs/certificate-analysis_2025-03-02_09-49-26.csv",
+    "logs/certificate-analysis_2025-03-02_09-49-26.log",
+    "logs/CertificateInfo_2025-03-02.txt",
+    "logs/CertificateInfo_2025-03-17.txt",
+    "logs/CertificateInfo_2025-03-19.txt",
+    "logs/domain_certificates_log.txt",
+    "logs/down-sites.txt"
+  ],
+  "hints": {
+    "run": {
+      "single_domain": "pwsh -File scripts\\Get-CertificateInfo.ps1 -Domain example.com -LogFilePath logs\\example.txt",
+      "batch_report": "pwsh -File scripts\\Get-CertificateReport.ps1 -CsvPath data\\sample-domains.csv -MaxDomains 10 -MaxConcurrentOperations 4 -OutputPath output\\report.json",
+      "connectivity_and_certs": "pwsh -File scripts\\Test-DomainCertificates.ps1 -CsvPath data\\sample-domains.csv -MaxDomains 10 -LogPath logs\\test-run.txt -Timeout 5 -ThrottleLimit 4",
+      "availability_check": "pwsh -File scripts\\Check_Websites.ps1"
+    },
+    "data_files": [
+      "data/sample-domains.csv — 10 public test domains matching the Majestic Million CSV schema (GlobalRank,Domain).",
+      "C:\\Users\\chris\\majestic_million.csv — shared external input left in C:\\Users\\chris\\ because non-certificate scripts (e.g., resolve-ips.ps1, ping-top-websites.ps1) also use it."
+    ],
+    "conventions": [
+      "Keep project.json and config.example.json aligned when adding scripts, parameters, or alert thresholds.",
+      "Append entries with date (YYYY-MM-DD), time (HH:MM:SS, 24-hour local time), action, and detail to logger.json and C:\\Users\\chris\\Projects\\logger.json after meaningful work."
+    ],
+    "gotchas": [
+      "Process-DomainCertificates.ps1 enforces PowerShell 7.0+ and exits on PS 5.1.",
+      "Prefer Get-CertificateReport.ps1 (runspaces) over Process-Top500Certificates.ps1 (background jobs) for large batches due to much lower memory usage.",
+      "Check_Websites.ps1 has hard-coded paths C:\\users\\chris\\majestic_million.csv and C:\\users\\chris\\down-sites.txt; update them before running from a new location.",
+      "Get-CertificateInfo.ps1 defaults -Domain to christopherwhull.com when omitted.",
+      "Process-DnsToCertificateInfo.ps1 expects a DNS JSON file containing objects with a Website property; its default input file (https_server_info_2025-03-01_16-21-16.json) is not present."
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "input": {
+    "csvPath": "data/sample-domains.csv",
+    "domainColumn": "Domain",
+    "maxDomains": 50
+  },
+  "tls": {
+    "port": 443,
+    "timeoutMs": 5000,
+    "hideSni": false,
+    "forceIPv4": false
+  },
+  "execution": {
+    "maxConcurrentOperations": 8,
+    "throttleLimit": 8,
+    "saveInterval": 50
+  },
+  "alerts": {
+    "expiryWarningDays": [30, 14, 7]
+  },
+  "output": {
+    "logDir": "logs",
+    "reportDir": "output"
+  }
+}
