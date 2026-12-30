@@ -65,7 +65,7 @@ pwsh -File scripts\Test-DomainCertificates.ps1 -CsvPath data\sample-domains.csv 
 <h2>Before you run it</h2>
 <ul>
 <li>Domain lists are CSV files with <code>GlobalRank</code> and <code>Domain</code> columns. Pass your own with <code>-CsvPath</code>.</li>
-<li><code>Check_Websites.ps1</code> has fixed file paths. Edit them for your computer first.</li>
+<li><code>Check_Websites.ps1</code> reads <code>majestic_million.csv</code> from your home folder and saves <code>down-sites.txt</code> there.</li>
 <li><code>Process-DnsToCertificateInfo.ps1</code> expects a DNS JSON file that is not included, so supply your own.</li>
 <li><code>Get-CertificateInfo.ps1</code> checks the author's own domain unless you pass <code>-Domain</code>.</li>
 </ul>

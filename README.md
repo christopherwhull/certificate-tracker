@@ -45,6 +45,6 @@ To scan the full Majestic Million list, pass its location, for example `-CsvPath
 
 - `archive/Test-DomainCertificates-working.ps1` and `archive/Test-DomainCertificates_20250320_082620.ps1` are byte-for-byte identical (same SHA-256 hash).
 - `scripts/Process-DomainCertificates.ps1` requires PowerShell 7.0+.
-- `scripts/Check_Websites.ps1` has hard-coded paths for `majestic_million.csv` and `down-sites.txt`; edit them for your computer.
+- `scripts/Check_Websites.ps1` reads `majestic_million.csv` from your home folder and writes `down-sites.txt` there; edit the two paths at the top to change this.
 - `scripts/Get-CertificateInfo.ps1` defaults `-Domain` to `christopherwhull.com`.
 - `scripts/Process-DnsToCertificateInfo.ps1` defaults to `https_server_info_2025-03-01_16-21-16.json`, which is not present.

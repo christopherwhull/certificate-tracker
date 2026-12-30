@@ -1,6 +1,6 @@
 # Import Majestic Million list
-$sitesPath = "C:\users\chris\majestic_million.csv"
-$outputFile = "C:\users\chris\down-sites.txt"
+$sitesPath = Join-Path $HOME "majestic_million.csv"
+$outputFile = Join-Path $HOME "down-sites.txt"
 $maxParallelJobs = 50
 $timeoutSeconds = 10
 

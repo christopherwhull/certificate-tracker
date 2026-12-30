@@ -4,7 +4,14 @@
       "date": "2026-12-28",
       "time": "11:56:40",
       "action": "Initialized certificate-tracker project",
-      "detail": "Gathered 18 certificate tracker files from C:\\Users\\chris\\ into scripts/ (7), archive/ (4), and logs/ (7); created project.json, config.example.json, logger.json, README.md, .gitignore, and data/sample-domains.csv; left shared majestic_million.csv in place."
+      "detail": "Gathered 18 certificate tracker files from the home folder into scripts/ (7), archive/ (4), and logs/ (7); created project.json, config.example.json, logger.json, README.md, .gitignore, and data/sample-domains.csv; left shared majestic_million.csv in place."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "10:56:58",
+      "agent": "Claude Opus 5.6",
+      "action": "Removed personal folder paths",
+      "detail": "Check_Websites.ps1 now uses $HOME, and project.json, README.md, docs and an earlier log entry no longer show a personal folder path."
     }
   ]
 }

@@ -2,12 +2,12 @@
   "_rules": {
     "description": "Rules for maintaining certificate-tracker",
     "version": "Increment minor version (1.x.0) for new sections/scripts, patch (1.0.x) for edits within existing sections",
-    "log_all_changes": "Every change to this file or meaningful project work must be logged with date (YYYY-MM-DD), time (HH:MM:SS, 24-hour local time), action (3-6 words), and detail (one specific sentence) in both logger.json and C:\\Users\\chris\\Projects\\logger.json",
+    "log_all_changes": "Every change to this file or meaningful project work must be logged with date (YYYY-MM-DD), time (HH:MM:SS, 24-hour local time), action (3-6 words), and detail (one specific sentence) in both logger.json and the workspace logger.json",
     "security": "Never commit private keys, PFX/P12 files, internal host inventories, credentials, or raw scan logs to a public repository"
   },
   "name": "certificate-tracker",
   "version": "1.0.0",
-  "description": "PowerShell SSL/TLS certificate inspection, batch reporting, domain connectivity checking, and website availability scripts gathered from C:\\Users\\chris\\ into a single organized project.",
+  "description": "PowerShell SSL/TLS certificate inspection, batch reporting, domain connectivity checking, and website availability scripts gathered into a single organized project.",
   "owner": {
     "name": "Christopher Hull",
     "github": "https://github.com/christopherwhull"
@@ -93,7 +93,7 @@
       "purpose": "Quick parallel HTTPS availability checker that logs unreachable or erroring URLs (HTTP errors, timeouts) to a text file.",
       "runtime": "PowerShell 5.1+ / 7+",
       "key_params": [],
-      "outputs": "C:\\users\\chris\\down-sites.txt (hard-coded path)"
+      "outputs": "down-sites.txt in the home folder ($HOME)"
     }
   ],
   "archive": [
@@ -140,16 +140,16 @@
     },
     "data_files": [
       "data/sample-domains.csv — 10 public test domains matching the Majestic Million CSV schema (GlobalRank,Domain).",
-      "C:\\Users\\chris\\majestic_million.csv — shared external input left in C:\\Users\\chris\\ because non-certificate scripts (e.g., resolve-ips.ps1, ping-top-websites.ps1) also use it."
+      "majestic_million.csv in the home folder ($HOME) — shared external input left there because non-certificate scripts (e.g., resolve-ips.ps1, ping-top-websites.ps1) also use it."
     ],
     "conventions": [
       "Keep project.json and config.example.json aligned when adding scripts, parameters, or alert thresholds.",
-      "Append entries with date (YYYY-MM-DD), time (HH:MM:SS, 24-hour local time), action, and detail to logger.json and C:\\Users\\chris\\Projects\\logger.json after meaningful work."
+      "Append entries with date (YYYY-MM-DD), time (HH:MM:SS, 24-hour local time), action, and detail to logger.json and the workspace logger.json after meaningful work."
     ],
     "gotchas": [
       "Process-DomainCertificates.ps1 enforces PowerShell 7.0+ and exits on PS 5.1.",
       "Prefer Get-CertificateReport.ps1 (runspaces) over Process-Top500Certificates.ps1 (background jobs) for large batches due to much lower memory usage.",
-      "Check_Websites.ps1 has hard-coded paths C:\\users\\chris\\majestic_million.csv and C:\\users\\chris\\down-sites.txt; update them before running from a new location.",
+      "Check_Websites.ps1 reads majestic_million.csv from the home folder ($HOME) and writes down-sites.txt there; edit the two paths at the top to change this.",
       "Get-CertificateInfo.ps1 defaults -Domain to christopherwhull.com when omitted.",
       "Process-DnsToCertificateInfo.ps1 expects a DNS JSON file containing objects with a Website property; its default input file (https_server_info_2025-03-01_16-21-16.json) is not present."
     ]
