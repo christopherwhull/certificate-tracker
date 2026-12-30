@@ -2,7 +2,7 @@
 
 Documentation: [christopherwhull.github.io/certificate-tracker/](https://christopherwhull.github.io/certificate-tracker/)
 
-PowerShell utilities for inspecting SSL/TLS certificates, running batch certificate expiration/health reports, checking domain connectivity, and verifying HTTPS website availability. Gathered from `C:\Users\chris\` on `2026-12-28`.
+PowerShell utilities for inspecting SSL/TLS certificates, running batch certificate expiration/health reports, checking domain connectivity, and verifying HTTPS website availability. Gathered on `2026-12-28`.
 
 ## Directory Layout
 
@@ -39,12 +39,12 @@ pwsh -File scripts\Get-CertificateReport.ps1 -CsvPath data\sample-domains.csv -M
 pwsh -File scripts\Test-DomainCertificates.ps1 -CsvPath data\sample-domains.csv -MaxDomains 10 -LogPath logs\test-run.txt -Timeout 5 -ThrottleLimit 4
 ```
 
-To scan the full Majestic Million list, pass `-CsvPath C:\Users\chris\majestic_million.csv` (kept in `C:\Users\chris\` because other scripts share it).
+To scan the full Majestic Million list, pass its location, for example `-CsvPath C:\Users\johnsmith\majestic_million.csv`.
 
 ## Notes & Gotchas
 
 - `archive/Test-DomainCertificates-working.ps1` and `archive/Test-DomainCertificates_20250320_082620.ps1` are byte-for-byte identical (same SHA-256 hash).
 - `scripts/Process-DomainCertificates.ps1` requires PowerShell 7.0+.
-- `scripts/Check_Websites.ps1` uses hard-coded paths `C:\users\chris\majestic_million.csv` and `C:\users\chris\down-sites.txt`.
+- `scripts/Check_Websites.ps1` has hard-coded paths for `majestic_million.csv` and `down-sites.txt`; edit them for your computer.
 - `scripts/Get-CertificateInfo.ps1` defaults `-Domain` to `christopherwhull.com`.
 - `scripts/Process-DnsToCertificateInfo.ps1` defaults to `https_server_info_2025-03-01_16-21-16.json`, which is not present.
