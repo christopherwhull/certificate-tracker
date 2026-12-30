@@ -1,5 +1,7 @@
 # certificate-tracker
 
+Documentation: [christopherwhull.github.io/certificate-tracker/](https://christopherwhull.github.io/certificate-tracker/)
+
 PowerShell utilities for inspecting SSL/TLS certificates, running batch certificate expiration/health reports, checking domain connectivity, and verifying HTTPS website availability. Gathered from `C:\Users\chris\` on `2026-12-28`.
 
 ## Directory Layout
