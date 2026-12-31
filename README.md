@@ -2,6 +2,8 @@
 
 A Python utility for checking domain connectivity and SSL/TLS certificates, including certificate lifetime, peer IPs, optional IP geolocation, and grouped multi-host reports.
 
+Documentation and benchmark results: [certificate-tracker GitHub Pages](https://christopherwhull.github.io/certificate-tracker/).
+
 ## Directory Layout
 
 - `scripts/` — Python certificate checker
@@ -35,6 +37,27 @@ Every run includes a top-five certificate summary with serial number, subject co
 
 System DNS resolution runs concurrently up to `--throttle-limit` workers; remote DNS providers remain sequential to respect provider limits.
 
-The first-10,000-domain benchmark took 57 minutes 52 seconds with 8 workers. It resolved 28,135 domain/IP records, completed 27,626 TLS probes, and found 10,827 unique certificate serial numbers.
+## First 10,000-domain benchmark
+
+On 2026-12-30, the first 10,000 Majestic Million domains were checked with system DNS, `www` probes enabled, and 8 workers. The run took 57 minutes 52 seconds.
+
+| Measure | Result |
+| :--- | ---: |
+| Domains | 10,000 |
+| Domain/IP records | 28,135 |
+| TLS address checks | 27,626 |
+| Successful base HTTPS checks | 27,160 |
+| Certificate observations, including `www` | 53,231 |
+| Unique certificate serial numbers | 10,827 |
+
+Top five serial numbers by certificate observation count:
+
+| Serial number | Subject common name | Observations |
+| :--- | :--- | ---: |
+| `1EDB479D2310FB57391A1D13226FFCD` | `*.bazaar.com` | 200 |
+| `E2201C38C0FF99F510EDE27DD0585F03` | `*.google.com` | 133 |
+| `355CE5A3E96F52210BA79BFA` | `*.lazada.com` | 116 |
+| `58C5217A9B88E473E01F9AA29F88F1828C7` | `*.wikipedia.org` | 104 |
+| `F386134F0210D6613786BCD7100DA11` | `*.pinterest.com` | 98 |
 
 The checker supports system DNS, nslookup.io, Google DNS-over-HTTPS, Cloudflare DNS-over-HTTPS, and Domainee. Remote resolver failures fall back to system DNS. Geolocation is opt-in and public peer IPs are sent to ipwho.is. ICMP results depend on the system `ping` command and network policy.

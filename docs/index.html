@@ -14,6 +14,9 @@ h1,h2 { color:var(--accent); } .nav,footer { color:var(--muted); font-size:.9rem
 pre { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:12px 14px; overflow-x:auto; }
 code { font-family:Consolas,"Cascadia Code",monospace; background:var(--panel); padding:1px 4px; border-radius:3px; }
 a { color:var(--accent); } footer { border-top:1px solid var(--border); margin-top:40px; padding-top:16px; }
+table { width:100%; border-collapse:collapse; margin:16px 0 24px; }
+th,td { text-align:left; padding:8px 10px; border:1px solid var(--border); vertical-align:top; }
+th { background:var(--panel); }
 </style>
 </head>
 <body><div class="wrap">
@@ -33,6 +36,30 @@ python scripts\test_domain_certificates.py --csv-path data\sample-domains.csv --
 <p>Every report also includes the five most frequently observed certificate serial numbers, each with its subject common name and observation count. Counts include successful base and <code>www</code> probes.</p>
 <p>System DNS lookups run concurrently up to the <code>--throttle-limit</code> worker count. Remote DNS lookups remain sequential to respect provider limits.</p>
 <p>The checker uses the system <code>ping</code> command for ICMP checks; network policy may block ping while HTTPS still works. Geolocation is opt-in and sends public peer IPs to ipwho.is.</p>
+<h2>First 10,000-domain benchmark</h2>
+<p>On 2026-12-30, the first 10,000 rows of the Majestic Million were checked with system DNS, base and <code>www</code> probes, and 8 workers. The run took 57 minutes 52 seconds.</p>
+<table>
+<thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>Domains</td><td>10,000</td></tr>
+<tr><td>Domain/IP records</td><td>28,135</td></tr>
+<tr><td>TLS address checks</td><td>27,626</td></tr>
+<tr><td>Successful base HTTPS checks</td><td>27,160</td></tr>
+<tr><td>Certificate observations, including <code>www</code></td><td>53,231</td></tr>
+<tr><td>Unique certificate serial numbers</td><td>10,827</td></tr>
+</tbody>
+</table>
+<p>Top five serial numbers by certificate observation count:</p>
+<table>
+<thead><tr><th scope="col">Serial number</th><th scope="col">Subject common name</th><th scope="col">Observations</th></tr></thead>
+<tbody>
+<tr><td><code>1EDB479D2310FB57391A1D13226FFCD</code></td><td><code>*.bazaar.com</code></td><td>200</td></tr>
+<tr><td><code>E2201C38C0FF99F510EDE27DD0585F03</code></td><td><code>*.google.com</code></td><td>133</td></tr>
+<tr><td><code>355CE5A3E96F52210BA79BFA</code></td><td><code>*.lazada.com</code></td><td>116</td></tr>
+<tr><td><code>58C5217A9B88E473E01F9AA29F88F1828C7</code></td><td><code>*.wikipedia.org</code></td><td>104</td></tr>
+<tr><td><code>F386134F0210D6613786BCD7100DA11</code></td><td><code>*.pinterest.com</code></td><td>98</td></tr>
+</tbody>
+</table>
 </main>
 <footer>certificate-tracker by Christopher Hull · <a href="https://github.com/christopherwhull/certificate-tracker">GitHub</a></footer>
 </div></body></html>
