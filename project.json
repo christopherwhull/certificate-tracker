@@ -6,8 +6,8 @@
     "security": "Never commit private keys, PFX/P12 files, internal host inventories, credentials, or raw scan logs to a public repository"
   },
   "name": "certificate-tracker",
-  "version": "1.0.0",
-  "description": "PowerShell SSL/TLS certificate inspection, batch reporting, domain connectivity checking, and website availability scripts gathered into a single organized project.",
+  "version": "1.2.0",
+  "description": "Python utility for SSL/TLS certificate inspection, batch reporting, domain connectivity checking, DNS lookup, and optional IP geolocation.",
   "owner": {
     "name": "Christopher Hull",
     "github": "https://github.com/christopherwhull"
@@ -18,108 +18,67 @@
   "created": "2026-12-28",
   "scripts": [
     {
-      "file": "scripts/Get-CertificateInfo.ps1",
-      "purpose": "Connects to a single domain (base + www) over HTTPS and prints/logs full SSL/TLS certificate details (subject, issuer, validity dates, serial, thumbprint, signature algorithm).",
-      "runtime": "PowerShell 5.1+ / 7+",
+      "file": "scripts/test_domain_certificates.py",
+      "purpose": "Tests ping connectivity and TLS certificates across resolved domain IPs, reporting peer IP, optional geolocation, certificate lifetime, base/www comparison, and an automatic top-five serial/subject summary.",
+      "runtime": "Python 3.10+ with cryptography from requirements.txt",
       "key_params": [
-        "-Domain (default: christopherwhull.com)",
-        "-Port (default: 443)",
-        "-LogFilePath",
-        "-HideSNI"
+        "--csv-path (default: majestic_million.csv)",
+        "--max-domains (default: 100)",
+        "--log-path (default: domain_certificates_log.txt)",
+        "--timeout (seconds, default: 5)",
+        "--throttle-limit (1-50, default: 8)",
+        "--no-www (skip www probe and comparison)",
+        "--dns-source (system, nslookup.io, google, cloudflare, or domainee)",
+        "--geolocate-ip (opt in to ipwho.is public-IP geolocation)",
+        "--summary-table (write a Markdown host/IP certificate summary grouped by serial number; top-five serial/subject summary is always included)",
+        "--domains (check hostnames directly without a CSV)"
       ],
-      "outputs": "Console output and CertificateInfo_YYYY-MM-DD.txt"
-    },
-    {
-      "file": "scripts/Get-CertificateReport.ps1",
-      "purpose": "Memory-efficient batch TLS certificate analyzer using PowerShell runspaces; compares base domain vs www certificates and writes analysis reports.",
-      "runtime": "PowerShell 5.1+ / 7+ (runspaces)",
-      "key_params": [
-        "-CsvPath (default: .\\majestic_million.csv)",
-        "-DomainColumn (default: Domain)",
-        "-MaxConcurrentOperations (default: 8)",
-        "-OutputPath",
-        "-MaxDomains (default: 50)",
-        "-ForceIPv4",
-        "-HideSNI",
-        "-Timeout (ms, default: 5000)"
-      ],
-      "outputs": "Timestamped JSON report"
-    },
-    {
-      "file": "scripts/Test-DomainCertificates.ps1",
-      "purpose": "Tests ping connectivity, HTTPS reachability, and SSL/TLS certificates in parallel across domains from a CSV file with thread-safe logging.",
-      "runtime": "PowerShell 5.1+ / 7+",
-      "key_params": [
-        "-CsvPath (default: .\\majestic_million.csv)",
-        "-MaxDomains (default: 100)",
-        "-LogPath (default: .\\domain_certificates_log.txt)",
-        "-Timeout (s, default: 5)",
-        "-ThrottleLimit (1-50, default: 8)"
-      ],
-      "outputs": "domain_certificates_log.txt (or -LogPath)"
-    },
-    {
-      "file": "scripts/Process-Top500Certificates.ps1",
-      "purpose": "Legacy parallel batch runner calling Get-CertificateInfo.ps1 for top domains from a CSV with periodic interim saves.",
-      "runtime": "PowerShell 5.1+ / 7+ (background jobs)",
-      "key_params": [
-        "-DomainCount (default: 5000)",
-        "-InputCsvFile (default: majestic_million.csv)",
-        "-OutputDirectory",
-        "-SaveInterval (default: 50)",
-        "-MaxConcurrentJobs (default: 8)",
-        "-HideSNI"
-      ],
-      "outputs": "Timestamped JSON report"
-    },
-    {
-      "file": "scripts/Process-DomainCertificates.ps1",
-      "purpose": "PowerShell 7+ parallel job runner (up to 32 concurrent jobs) that processes the top 500 domains from majestic_million.csv through Get-CertificateInfo.ps1.",
-      "runtime": "PowerShell 7.0+ (enforced)",
-      "key_params": [],
-      "outputs": "certificate_info_YYYYMMDD_HHMMSS.json"
-    },
-    {
-      "file": "scripts/Process-DnsToCertificateInfo.ps1",
-      "purpose": "Reads a DNS results JSON file, extracts the Website property from each record, and runs Get-CertificateInfo.ps1 against each domain.",
-      "runtime": "PowerShell 5.1+ / 7+",
-      "key_params": [
-        "-JsonFile (default: .\\https_server_info_2025-03-01_16-21-16.json)"
-      ],
-      "outputs": "Delegates logging to Get-CertificateInfo.ps1"
-    },
-    {
-      "file": "scripts/Check_Websites.ps1",
-      "purpose": "Quick parallel HTTPS availability checker that logs unreachable or erroring URLs (HTTP errors, timeouts) to a text file.",
-      "runtime": "PowerShell 5.1+ / 7+",
-      "key_params": [],
-      "outputs": "down-sites.txt in the home folder ($HOME)"
+      "outputs": "domain_certificates_log.txt (or --log-path)"
     }
   ],
-  "archive": [
+  "archive": [],
+  "benchmarks": [
     {
-      "file": "archive/Test-DomainCertificates_backup.ps1",
-      "date": "2025-03-19",
-      "bytes": 15226,
-      "notes": "Early backup snapshot of Test-DomainCertificates.ps1."
-    },
-    {
-      "file": "archive/Test-DomainCertificates-working.ps1",
-      "date": "2025-03-20",
-      "bytes": 31840,
-      "notes": "Working iteration; identical SHA-256 hash to Test-DomainCertificates_20250320_082620.ps1."
-    },
-    {
-      "file": "archive/Test-DomainCertificates_20250320_082620.ps1",
-      "date": "2025-03-20",
-      "bytes": 31840,
-      "notes": "Timestamped copy; identical SHA-256 hash to Test-DomainCertificates-working.ps1."
-    },
-    {
-      "file": "archive/Test-DomainCertificates-working2.ps1",
-      "date": "2025-03-20",
-      "bytes": 42152,
-      "notes": "Expanded intermediate iteration kept for reference."
+      "date": "2026-12-30",
+      "input": "First 10,000 rows of the Majestic Million",
+      "dns_source": "system",
+      "domain_count": 10000,
+      "throttle_limit": 8,
+      "www_probes": true,
+      "elapsed_seconds": 3471.53,
+      "resolved_domain_ip_records": 28135,
+      "tls_probes_attempted": 27626,
+      "successful_https_connections": 27160,
+      "certificate_observations_including_www": 53231,
+      "unique_serial_numbers": 10827,
+      "top_serial_numbers": [
+        {
+          "serial_number": "1EDB479D2310FB57391A1D13226FFCD",
+          "subject_common_name": "*.bazaar.com",
+          "observations": 200
+        },
+        {
+          "serial_number": "E2201C38C0FF99F510EDE27DD0585F03",
+          "subject_common_name": "*.google.com",
+          "observations": 133
+        },
+        {
+          "serial_number": "355CE5A3E96F52210BA79BFA",
+          "subject_common_name": "*.lazada.com",
+          "observations": 116
+        },
+        {
+          "serial_number": "58C5217A9B88E473E01F9AA29F88F1828C7",
+          "subject_common_name": "*.wikipedia.org",
+          "observations": 104
+        },
+        {
+          "serial_number": "F386134F0210D6613786BCD7100DA11",
+          "subject_common_name": "*.pinterest.com",
+          "observations": 98
+        }
+      ],
+      "report_path": "logs/performance-first-10000.txt (local generated report)"
     }
   ],
   "historical_logs": [
@@ -133,25 +92,24 @@
   ],
   "hints": {
     "run": {
-      "single_domain": "pwsh -File scripts\\Get-CertificateInfo.ps1 -Domain example.com -LogFilePath logs\\example.txt",
-      "batch_report": "pwsh -File scripts\\Get-CertificateReport.ps1 -CsvPath data\\sample-domains.csv -MaxDomains 10 -MaxConcurrentOperations 4 -OutputPath output\\report.json",
-      "connectivity_and_certs": "pwsh -File scripts\\Test-DomainCertificates.ps1 -CsvPath data\\sample-domains.csv -MaxDomains 10 -LogPath logs\\test-run.txt -Timeout 5 -ThrottleLimit 4",
-      "availability_check": "pwsh -File scripts\\Check_Websites.ps1"
+      "sample_report": "python scripts\\test_domain_certificates.py --csv-path data\\sample-domains.csv --max-domains 10 --no-www",
+      "multi_host_sample_summary": "python scripts\\test_domain_certificates.py --csv-path data\\sample-multi-hosts.csv --max-domains 4 --log-path logs\\multi-host-summary.txt --timeout 5 --throttle-limit 4 --dns-source domainee --no-www --geolocate-ip --summary-table",
+      "connect_multiple_domains_summary": "python scripts\\test_domain_certificates.py --domains host1.example host2.example --dns-source domainee --no-www --geolocate-ip --summary-table --log-path logs\\multi-domain-summary.txt"
     },
     "data_files": [
       "data/sample-domains.csv — 10 public test domains matching the Majestic Million CSV schema (GlobalRank,Domain).",
-      "majestic_million.csv in the home folder ($HOME) — shared external input left there because non-certificate scripts (e.g., resolve-ips.ps1, ping-top-websites.ps1) also use it."
+      "data/sample-multi-hosts.csv — public Google, YouTube, Amazon, and AWS hostnames for grouped certificate reports."
     ],
     "conventions": [
       "Keep project.json and config.example.json aligned when adding scripts, parameters, or alert thresholds.",
       "Append entries with date (YYYY-MM-DD), time (HH:MM:SS, 24-hour local time), action, and detail to logger.json and the workspace logger.json after meaningful work."
     ],
     "gotchas": [
-      "Process-DomainCertificates.ps1 enforces PowerShell 7.0+ and exits on PS 5.1.",
-      "Prefer Get-CertificateReport.ps1 (runspaces) over Process-Top500Certificates.ps1 (background jobs) for large batches due to much lower memory usage.",
-      "Check_Websites.ps1 reads majestic_million.csv from the home folder ($HOME) and writes down-sites.txt there; edit the two paths at the top to change this.",
-      "Get-CertificateInfo.ps1 defaults -Domain to christopherwhull.com when omitted.",
-      "Process-DnsToCertificateInfo.ps1 expects a DNS JSON file containing objects with a Website property; its default input file (https_server_info_2025-03-01_16-21-16.json) is not present."
+      "test_domain_certificates.py requires cryptography (install with python -m pip install -r requirements.txt); ICMP ping results depend on the system ping command and network policy.",
+      "test_domain_certificates.py reports peer IPs by default; --geolocate-ip opts in to ipwho.is public-IP lookup, where location and coordinates are estimates and the free endpoint allows 1,000 lookups per day.",
+      "test_domain_certificates.py supports nslookup.io propagation, Google and Cloudflare DoH JSON, and Domainee's resolver propagation API for remote A/AAAA resolution. Remote resolver failures fall back to system DNS. Domainee resolver locations are global/anycast rather than EU-specific.",
+      "The checker configures Windows stdout/stderr for UTF-8-safe output so international certificate names do not abort a batch run.",
+      "System DNS resolution runs concurrently up to --throttle-limit workers; remote resolver providers remain sequential to respect their published query limits."
     ]
   }
 }

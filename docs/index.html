@@ -4,73 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Certificate Tracker</title>
-<meta name="description" content="PowerShell scripts that inspect SSL/TLS certificates, report expiry in bulk and check that websites are reachable.">
+<meta name="description" content="Python tool for SSL/TLS certificate inspection, multi-host reports, and DNS address checks.">
 <style>
-  :root { --fg:#1f2328; --muted:#59636e; --bg:#fff; --panel:#f6f8fa; --border:#d1d9e0; --accent:#1f3864; }
-  @media (prefers-color-scheme: dark) {
-    :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --panel:#161b22; --border:#30363d; --accent:#79a6ff; }
-  }
-  body { margin:0; background:var(--bg); color:var(--fg);
-         font:16px/1.6 -apple-system,"Segoe UI",Calibri,Helvetica,Arial,sans-serif; }
-  .wrap { max-width:900px; margin:0 auto; padding:32px 24px; }
-  h1 { color:var(--accent); font-size:1.8rem; line-height:1.25; margin:8px 0 12px; }
-  h2 { color:var(--accent); font-size:1.25rem; margin:36px 0 12px; }
-  a { color:var(--accent); }
-  .lead { font-size:1.1rem; }
-  .nav, footer { color:var(--muted); font-size:0.9rem; }
-  footer { border-top:1px solid var(--border); margin-top:40px; padding-top:16px; }
-  .scroll { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; }
-  th, td { text-align:left; vertical-align:top; padding:8px 12px; border:1px solid var(--border); }
-  th { background:var(--panel); }
-  td.dot, th.dot { text-align:center; }
-  code { font-family:Consolas,"Cascadia Code",monospace; font-size:0.9em; background:var(--panel); padding:1px 4px; border-radius:3px; }
-  pre { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:12px 14px; overflow-x:auto; }
-  pre code { background:none; padding:0; }
-  li { margin:4px 0; }
+:root { --fg:#1f2328; --muted:#59636e; --bg:#fff; --panel:#f6f8fa; --border:#d1d9e0; --accent:#1f3864; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --panel:#161b22; --border:#30363d; --accent:#79a6ff; } }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,"Segoe UI",Calibri,Helvetica,Arial,sans-serif; }
+.wrap { max-width:900px; margin:0 auto; padding:32px 24px; }
+h1,h2 { color:var(--accent); } .nav,footer { color:var(--muted); font-size:.9rem; }
+pre { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:12px 14px; overflow-x:auto; }
+code { font-family:Consolas,"Cascadia Code",monospace; background:var(--panel); padding:1px 4px; border-radius:3px; }
+a { color:var(--accent); } footer { border-top:1px solid var(--border); margin-top:40px; padding-top:16px; }
 </style>
 </head>
-<body>
-<div class="wrap">
-<p class="nav"><a href="https://christopherwhull.github.io/">All projects</a> &middot; <a href="https://github.com/christopherwhull/certificate-tracker">GitHub repository</a></p>
+<body><div class="wrap">
+<p class="nav"><a href="https://christopherwhull.github.io/">All projects</a> · <a href="https://github.com/christopherwhull/certificate-tracker">GitHub repository</a></p>
 <main>
 <h1>Certificate Tracker</h1>
-<p class="lead">PowerShell scripts that inspect SSL/TLS certificates, report on many domains at once, and check that websites are reachable over HTTPS.</p>
-<h2>Which script to use</h2>
-<div class="scroll"><table>
-<thead><tr><th scope="col">Script</th><th scope="col">What it does</th><th scope="col">PowerShell</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/christopherwhull/certificate-tracker/blob/main/scripts/Get-CertificateInfo.ps1">Get-CertificateInfo.ps1</a></td><td>Shows and logs certificate details for one domain, with and without <code>www</code></td><td>5.1 or 7</td></tr>
-<tr><td><a href="https://github.com/christopherwhull/certificate-tracker/blob/main/scripts/Get-CertificateReport.ps1">Get-CertificateReport.ps1</a></td><td>Reports on a list of domains while using little memory</td><td>5.1 or 7</td></tr>
-<tr><td><a href="https://github.com/christopherwhull/certificate-tracker/blob/main/scripts/Test-DomainCertificates.ps1">Test-DomainCertificates.ps1</a></td><td>Tests ping, HTTPS and the certificate for many domains in parallel</td><td>5.1 or 7</td></tr>
-<tr><td><a href="https://github.com/christopherwhull/certificate-tracker/blob/main/scripts/Process-DomainCertificates.ps1">Process-DomainCertificates.ps1</a></td><td>Checks the top 500 Majestic Million domains with up to 32 parallel jobs</td><td>7 only</td></tr>
-<tr><td><a href="https://github.com/christopherwhull/certificate-tracker/blob/main/scripts/Process-Top500Certificates.ps1">Process-Top500Certificates.ps1</a></td><td>Older batch runner that saves results as it goes</td><td>5.1 or 7</td></tr>
-<tr><td><a href="https://github.com/christopherwhull/certificate-tracker/blob/main/scripts/Process-DnsToCertificateInfo.ps1">Process-DnsToCertificateInfo.ps1</a></td><td>Checks each website listed in a DNS JSON file</td><td>5.1 or 7</td></tr>
-<tr><td><a href="https://github.com/christopherwhull/certificate-tracker/blob/main/scripts/Check_Websites.ps1">Check_Websites.ps1</a></td><td>Quick HTTPS check that logs sites that are down</td><td>5.1 or 7</td></tr>
-</tbody></table></div>
+<p>A Python tool for checking domain connectivity and SSL/TLS certificates, including certificate lifetime, peer IPs, optional geolocation, and grouped multi-host reports.</p>
 <h2>Quick start</h2>
-<p>Run these from the repository folder. The sample file holds 10 public domains.</p>
 <pre><code>git clone https://github.com/christopherwhull/certificate-tracker.git
 cd certificate-tracker
-New-Item -ItemType Directory -Force logs, output
-
-# One domain
-pwsh -File scripts\Get-CertificateInfo.ps1 -Domain example.com -LogFilePath logs\example.txt
-
-# Report on a list of domains
-pwsh -File scripts\Get-CertificateReport.ps1 -CsvPath data\sample-domains.csv -MaxDomains 10 -MaxConcurrentOperations 4 -OutputPath output\report.json
-
-# Ping, HTTPS and certificate test
-pwsh -File scripts\Test-DomainCertificates.ps1 -CsvPath data\sample-domains.csv -MaxDomains 10 -LogPath logs\test-run.txt -Timeout 5 -ThrottleLimit 4</code></pre>
-<h2>Before you run it</h2>
-<ul>
-<li>Domain lists are CSV files with <code>GlobalRank</code> and <code>Domain</code> columns. Pass your own with <code>-CsvPath</code>.</li>
-<li><code>Check_Websites.ps1</code> reads <code>majestic_million.csv</code> from your home folder and saves <code>down-sites.txt</code> there.</li>
-<li><code>Process-DnsToCertificateInfo.ps1</code> expects a DNS JSON file that is not included, so supply your own.</li>
-<li><code>Get-CertificateInfo.ps1</code> checks the author's own domain unless you pass <code>-Domain</code>.</li>
-</ul>
+python -m pip install -r requirements.txt
+python scripts\test_domain_certificates.py --csv-path data\sample-domains.csv --max-domains 10 --no-www</code></pre>
+<h2>Multi-host sample</h2>
+<p>The <code>data/sample-multi-hosts.csv</code> sample contains Google, YouTube, Amazon, and AWS.</p>
+<pre><code>python scripts\test_domain_certificates.py --csv-path data\sample-multi-hosts.csv --max-domains 4 --dns-source domainee --no-www --geolocate-ip --summary-table --log-path logs\multi-host-summary.txt</code></pre>
+<p>Pass names directly with <code>--domains host1.example host2.example</code>. Use <code>--dns-source</code> for system DNS, nslookup.io, Google, Cloudflare, or Domainee. Add <code>--geolocate-ip</code> for public-IP geolocation and <code>--summary-table</code> to group results by certificate serial number.</p>
+<p>Every report also includes the five most frequently observed certificate serial numbers, each with its subject common name and observation count. Counts include successful base and <code>www</code> probes.</p>
+<p>System DNS lookups run concurrently up to the <code>--throttle-limit</code> worker count. Remote DNS lookups remain sequential to respect provider limits.</p>
+<p>The checker uses the system <code>ping</code> command for ICMP checks; network policy may block ping while HTTPS still works. Geolocation is opt-in and sends public peer IPs to ipwho.is.</p>
 </main>
-<footer>certificate-tracker by Christopher Hull &middot; <a href="https://github.com/christopherwhull/certificate-tracker">github.com/christopherwhull/certificate-tracker</a></footer>
-</div>
-</body>
-</html>
+<footer>certificate-tracker by Christopher Hull · <a href="https://github.com/christopherwhull/certificate-tracker">GitHub</a></footer>
+</div></body></html>

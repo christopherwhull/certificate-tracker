@@ -2,6 +2,7 @@
 logs/*.txt
 logs/*.log
 logs/*.csv
+logs/*.md
 output/
 CertificateInfo_*.txt
 certificate_info_*.json

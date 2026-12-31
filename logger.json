@@ -12,6 +12,300 @@
       "agent": "Claude Opus 5.6",
       "action": "Removed personal folder paths",
       "detail": "Check_Websites.ps1 now uses $HOME, and project.json, README.md, docs and an earlier log entry no longer show a personal folder path."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:50:49",
+      "agent": "Codex (GPT-6)",
+      "action": "Make ThreadJob prerequisite explicit",
+      "detail": "Test-DomainCertificates.ps1 now reports the ThreadJob install command instead of installing the module automatically; README.md and project.json document the prerequisite."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:54:39",
+      "agent": "Codex (GPT-6)",
+      "action": "Convert certificate checker to Python",
+      "detail": "Replaced Test-DomainCertificates.ps1 with a Python 3 threaded checker using cryptography, updated usage docs and manifests, and recorded the dependency."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:58:57",
+      "agent": "Codex (GPT-6)",
+      "action": "Run top ten certificate check",
+      "detail": "Ran the Python checker against all 10 sample domains with four workers; all 10 HTTPS checks succeeded and logs/top10-run.txt contains the report. SAN entries now print as readable names."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:08:34",
+      "agent": "Codex (GPT-6)",
+      "action": "Add total certificate lifetime",
+      "detail": "Added total validity lifetime in days to the base and www certificate report fields, updated project documentation, and bumped the project patch version."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:11:45",
+      "agent": "Codex (GPT-6)",
+      "action": "Check Rolls-Royce certificate domains",
+      "detail": "Checked rolls-royce.com and rolls-roycemotorcars.com plus their www variants; all four HTTPS probes succeeded and the report and input CSV are in logs/."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:13:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Check amer VPN certificate",
+      "detail": "Checked amer.vpn.rolls-royce.com successfully; its certificate lasts 199 days and expires in 184 days, while the generated www hostname did not resolve."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:15:29",
+      "agent": "Codex (GPT-6)",
+      "action": "Compare Rolls-Royce VPN regions",
+      "detail": "Checked amer, emea, and apac VPN hostnames; all presented the same certificate thumbprint and 199-day lifetime, while their generated www hostnames did not resolve."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:18:45",
+      "agent": "Codex (GPT-6)",
+      "action": "Add no-www scan option",
+      "detail": "Added --no-www to skip the www hostname probe and comparison, updated usage documentation and project manifests, and bumped both manifest patch versions."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:19:11",
+      "agent": "Codex (GPT-6)",
+      "action": "Verify no-www VPN scan",
+      "detail": "Ran the amer, emea, and apac VPN checks with --no-www; all three base host probes succeeded and the report was saved to logs/rolls-royce-regions-no-www.txt."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:24:35",
+      "agent": "Codex (GPT-6)",
+      "action": "Add IP geolocation reporting",
+      "detail": "Added the TLS peer IP and ipwho.is location, coordinates, and organization to base and www records, documented lookup limits, and bumped the project patch version."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:26:11",
+      "agent": "Codex (GPT-6)",
+      "action": "Run VPN IP geolocation report",
+      "detail": "With user approval, geolocated the peer IP for amer, emea, and apac; all resolved to 132.244.80.193 and the report was saved to logs/rolls-royce-regions-ip-geo.txt."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:51:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Add nslookup IP targets",
+      "detail": "Added an nslookup.io propagation mode that gathers unique A/AAAA answers and probes each IP with hostname SNI, with usage and rate-limit documentation."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:57:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Make geolocation opt in",
+      "detail": "Made ipwho.is lookup opt-in with --geolocate-ip and updated user docs so resolver-discovered IPs are not sent externally by default."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:08:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Add VPN IP fallback checks",
+      "detail": "Added four previously observed VPN IPs as the nslookup.io failure fallback and checked all 12 host/IP combinations successfully without geolocation."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:10:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Run geolocated VPN report",
+      "detail": "After user request, geolocated all four fallback VPN IPs and checked all 12 amer, emea, and apac hostname/IP combinations successfully."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:18:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Add grouped certificate summary",
+      "detail": "Added --summary-table to group full hostnames and IP geolocations by matching certificate serial number; generated the three-host VPN summary with 12 successful checks."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:28:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Check Microsoft certificate endpoints",
+      "detail": "Kept saved VPN IP fallback restricted to the three Rolls-Royce VPN hosts, used system DNS for microsoft.com after nslookup.io returned 403, and successfully probed both resolved IPs with geolocation."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:38:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Add remote DoH providers",
+      "detail": "Added Google Public DNS and Cloudflare DNS-over-HTTPS A/AAAA lookup options, documented them, and confirmed both resolved and successfully probed Microsoft endpoints."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:48:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Remove domain specific fallback",
+      "detail": "Removed the Rolls-Royce-specific fallback IPs and docs, changed remote DNS failures to system DNS fallback, and deleted Rolls-Royce scan artifacts and scratch input."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:58:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Add Domainee DNS report",
+      "detail": "Added Domainee as a remote DNS source and ran its Microsoft A/AAAA addresses through TLS and geolocation checks; all nine unique addresses succeeded with one shared certificate serial."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:23:33",
+      "agent": "Codex (GPT-6)",
+      "action": "Check Slashdot certificates",
+      "detail": "Queried Domainee for slashdot.org A/AAAA records and completed TLS and geolocation checks for both returned IPs; both served one matching certificate."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:24:33",
+      "agent": "Codex (GPT-6)",
+      "action": "Check personal domain certificate",
+      "detail": "Queried Domainee for christopherwhull.com and completed TLS and geolocation checks on its returned IP; the reported ZeroSSL certificate expired on 2025-06-18."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:25:11",
+      "agent": "Codex (GPT-6)",
+      "action": "Check CNN certificate addresses",
+      "detail": "Queried Domainee for cnn.com A/AAAA records and completed TLS and geolocation checks for all eight unique IPs; all served the same certificate."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:26:00",
+      "agent": "Codex (GPT-6)",
+      "action": "Check Northern Trust certificates",
+      "detail": "Queried Domainee for northerntrust.com A/AAAA records and completed TLS and geolocation checks for both returned IPv4 addresses; both served one matching certificate."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:26:51",
+      "agent": "Codex (GPT-6)",
+      "action": "Check NTRS certificate addresses",
+      "detail": "Queried Domainee for ntrs.com A/AAAA records and completed TLS and geolocation checks for both returned IPv4 addresses; both served the same certificate."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:27:45",
+      "agent": "Codex (GPT-6)",
+      "action": "Check Rackspace certificate addresses",
+      "detail": "Queried Domainee for rackspace.com A/AAAA records and completed TLS and geolocation checks for both returned IPv4 addresses; both served the same certificate."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:29:15",
+      "agent": "Codex (GPT-6)",
+      "action": "Check Google certificate addresses",
+      "detail": "Queried Domainee for google.com A/AAAA records and completed TLS and geolocation checks for 46 unique IPs; all returned one matching certificate."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:30:04",
+      "agent": "Codex (GPT-6)",
+      "action": "Check YouTube certificate addresses",
+      "detail": "Queried Domainee for youtube.com A/AAAA records and completed TLS and geolocation checks for 16 unique IPs; all returned one matching certificate."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:33:02",
+      "agent": "Codex (GPT-6)",
+      "action": "Combine Google YouTube reports",
+      "detail": "Merged the Domainee Google and YouTube summary tables by matching serial number into one report covering both hosts and 62 unique IPs."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:35:22",
+      "agent": "Codex (GPT-6)",
+      "action": "Add report merge mode",
+      "detail": "Added --combine-reports to merge saved Markdown certificate summaries by serial number and regenerated the combined Google/YouTube report."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:37:03",
+      "agent": "Codex (GPT-6)",
+      "action": "Add direct multi-host input",
+      "detail": "Added --domains so one live run can resolve and check multiple hostnames together, grouping certificates by serial; regenerated the Google/YouTube report with 71 successful IP checks."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:38:12",
+      "agent": "Codex (GPT-6)",
+      "action": "Run four-host grouped report",
+      "detail": "Queried Domainee and checked youtube.com, google.com, amer.vpn.rolls-royce.com, and global.vpn.rolls-royce.com; all 60 returned IP checks succeeded and grouped into two certificate serials."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:39:28",
+      "agent": "Codex (GPT-6)",
+      "action": "Check four public hostnames",
+      "detail": "Queried Domainee for Google, YouTube, Amazon, and AWS and checked all 121 returned IPs with TLS and geolocation; results grouped into three certificate serials."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:17:36",
+      "agent": "Codex (GPT-6)",
+      "action": "Add multi-host sample",
+      "detail": "Added a reusable Google, YouTube, Amazon, and AWS CSV example with documented grouped-report commands."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:18:49",
+      "agent": "Codex (GPT-6)",
+      "action": "Remove PowerShell implementations",
+      "detail": "Deleted all PowerShell scripts and archive copies, then made the certificate-tracker docs and manifest describe the Python checker only."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:24:18",
+      "agent": "Codex (GPT-6)",
+      "action": "Benchmark first hundred domains",
+      "detail": "Made console output Unicode-safe after a cp1252 crash, then checked the first 100 Majestic Million domains in 34.1 seconds: 325 IP records and 322 successful HTTPS connections with eight workers."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:26:46",
+      "agent": "Codex (GPT-6)",
+      "action": "Map serials to subjects",
+      "detail": "Generated a UTF-8 table mapping all 99 unique certificate serial numbers from the first-100 benchmark to certificate subject common names and observation counts."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:28:02",
+      "agent": "Codex (GPT-6)",
+      "action": "Add serial subjects report",
+      "detail": "Appended the five most frequent certificate serial numbers with subject common names and observation counts to the first-100 performance report."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:29:44",
+      "agent": "Codex (GPT-6)",
+      "action": "Add automatic serial summary",
+      "detail": "The Python checker now writes the five most frequent certificate serial numbers with subject common names and observation counts to every report."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:36:07",
+      "agent": "Codex (GPT-6)",
+      "action": "Parallelize system DNS resolution",
+      "detail": "System DNS lookups now use the configured worker limit with periodic progress while remote DNS providers remain sequential."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "20:34:38",
+      "agent": "Codex (GPT-6)",
+      "action": "Run first ten thousand domains",
+      "detail": "Completed the first 10,000 Majestic Million domains in 3,471.53 seconds, resolving 28,135 domain/IP records with 27,160 successful HTTPS checks and 10,827 unique certificate serials."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "21:33:02",
+      "agent": "Codex (GPT-6)",
+      "action": "Record ten-thousand benchmark",
+      "detail": "Added the 10,000-domain run metrics and top five serial subjects to the project manifest and documented the benchmark results."
     }
   ]
 }
